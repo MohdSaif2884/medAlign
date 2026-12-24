@@ -6,7 +6,19 @@
 
 MedAlign-RAG investigates whether different language forms of the same medical question retrieve the same evidence. The study compares multilingual E5 and Script-Aware Adaptive Multi-View Retrieval (SAMR) over a shared collection of 3,633 English biomedical documents from NFCorpus.
 
-The study measures **consistency** and **relevance** separately. Two queries can retrieve nearly identical documents even when those documents do not address the question.
+## Selected medical queries
+
+For each question below, SAMR improved cross-language consistency, NDCG@10, Recall@10 and MRR@10 over multilingual E5. The table shows **E5 → SAMR** for selected queries. The [aggregate results](#results) report a separate comparison with uniform fusion.
+
+| Medical query from NFCorpus | Split | Consistency | NDCG@10 |
+| --- | --- | ---: | ---: |
+| Salt OK if Blood Pressure is OK? | Dev | 24.4% → 46.5% | 0.091 → 0.136 |
+| Breast Cancer and Alcohol: How Much is Safe? | Dev | 29.6% → 43.8% | 0.400 → 0.437 |
+| Are Dental X-Rays Safe? | Test | 10.0% → 12.3% | 0.227 → 0.367 |
+| Does Cholesterol Size Matter? | Test | 16.2% → 17.8% | 0.068 → 0.253 |
+| Do Dental X-Rays Cause Brain Tumors? | Dev | 10.5% → 11.9% | 0.155 → 0.299 |
+
+Consistency measures how much the five result lists overlap. NDCG@10 measures how highly relevant documents rank, averaged across the five query forms. Two queries can retrieve nearly identical documents even when those documents do not address the question.
 
 ## Method
 
