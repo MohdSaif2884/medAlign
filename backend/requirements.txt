@@ -1,0 +1,6 @@
+fastapi==0.121.3
+numpy==2.2.3
+rank-bm25==0.2.2
+indic-transliteration==2.3.75
+tokenizers==0.22.1
+sentencepiece==0.2.1

@@ -1,0 +1,43 @@
+{
+  "framework": null,
+  "build": {
+    "env": { "VERCEL_SUPPORT_LARGE_FUNCTIONS": "1" }
+  },
+  "buildCommand": "python3 provision.py",
+  "outputDirectory": "public",
+  "functions": {
+    "api/index.py": {
+      "includeFiles": "{assets/**,weights/**,research.py,search.py,models.py}",
+      "maxDuration": 300
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/paper",
+      "destination": "/paper.pdf"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; frame-ancestors 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'"
+        }
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 **Cross-language consistency in biomedical document retrieval**
 
-[Open the interactive research explorer](https://medalign-rag.vercel.app/) · [View the archived measurements](site/data.js) · [Run the dashboard locally](#run-the-dashboard-locally)
+[Open the live application](https://medalign-rag.vercel.app/) · [Web UI](web/) · [Retrieval API](backend/) · [Local setup](#run-the-web-application) · [Archived results](site/data.js)
 
 MedAlign-RAG investigates whether different language forms of the same medical question retrieve the same evidence. The study compares multilingual E5 and Script-Aware Adaptive Multi-View Retrieval (SAMR) over a shared collection of 3,633 English biomedical documents from NFCorpus.
 
@@ -19,6 +19,15 @@ For each question below, SAMR improved cross-language consistency, NDCG@10, Reca
 | Do Dental X-Rays Cause Brain Tumors? | Dev | 10.5% → 11.9% | 0.155 → 0.299 |
 
 Consistency measures how much the five result lists overlap. NDCG@10 measures how highly relevant documents rank, averaged across the five query forms. Two queries can retrieve nearly identical documents even when those documents do not address the question.
+
+<details>
+<summary>View the comparison for the breast cancer and alcohol query</summary>
+
+![The comparison screen shows mean NDCG at 10 increasing from 0.4002 to 0.4367 and consistency increasing from 0.2962 to 0.4380.](docs/retrieval-comparison.png)
+
+The table averages ranking quality across the five forms. Document changes and latency refer to the selected English input. Timing varies between runs.
+
+</details>
 
 ## Method
 
@@ -73,9 +82,26 @@ The largest observed fusion gain occurred in **195 generated queries with Englis
 - The experiment used known query-form labels and did not isolate the effect of script. Generalization to naturally written queries requires independent evaluation.
 - The interactive website can retrieve evidence for custom inputs. Relevance scores require benchmark judgments. The study evaluates document retrieval and makes no claim about clinical answer accuracy.
 
+## Run the web application
+
+The [React and TypeScript interface](web/) compares the original and fused rankings, explains each retrieval channel and displays the evaluation dashboard. With Git, Node.js 22.12 or newer and npm installed, run the following commands.
+
+```sh
+git clone https://github.com/MohdSaif2884/medAlign.git
+cd medAlign/web
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite. Under **Live Search**, choose **Load example** and select a question. Click **Run Original Search**, then **Apply MedAlign-RAG**. The comparison shows the ranked documents for each language form. Editing an input starts a custom search without benchmark relevance labels.
+
+The local UI sends queries to the [hosted retrieval service](https://medalign-rag.vercel.app/) by default. It requires internet access. Use public or synthetic queries and leave out patient identifiers. The [Python backend](backend/) includes the retrieval code and instructions for using a local research installation.
+
+To check the production build, run `npm run build` followed by `npm run preview` in `web/`. Both local modes use the same search service.
+
 ## Run the dashboard locally
 
-This repository contains the static Research Explorer, which visualizes archived aggregate results. The [interactive website](https://medalign-rag.vercel.app/) hosts the separate live retrieval service. Model weights, raw datasets, individual query records and unpublished manuscripts are outside this repository.
+The [static Research Explorer](site/) displays archived aggregate results and runs independently of the search service.
 
 With Git and Python 3 installed, run the following commands.
 
@@ -89,6 +115,12 @@ Open [the local dashboard](http://127.0.0.1:8000/) to explore **External benchma
 
 | File | Purpose |
 | --- | --- |
+| [web/main.tsx](web/main.tsx) | Search inputs, navigation and requests |
+| [web/Retrieval.tsx](web/Retrieval.tsx) | Evidence, ranking comparison and retrieval pipeline |
+| [web/Explore.tsx](web/Explore.tsx) | Algorithm, evaluation and dataset views |
+| [backend/api/index.py](backend/api/index.py) | FastAPI routes and query validation |
+| [backend/search.py](backend/search.py) | Document retrieval and adaptive weighting |
+| [backend/research.py](backend/research.py) | Query views, fusion and evaluation metrics |
 | [site/index.html](site/index.html) | Dashboard layout and study notes |
 | [site/data.js](site/data.js) | Archived aggregate measurements |
 | [site/app.js](site/app.js) | Charts, table navigation and CSV export |

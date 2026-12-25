@@ -1,0 +1,27 @@
+# Local settings, credentials and caches
+.env
+.env.*
+.vercel/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+*.log
+
+# Web dependencies and build output
+node_modules/
+web/dist/
+web/.vite/
+web/public/benchmarks.json
+web/public/manuscript.zip
+web/public/paper.pdf
+
+# Research data and local inference files
+backend/assets/
+backend/weights/
+backend/public/
+*.safetensors
+*.npz
+*.npy
+*.pt
